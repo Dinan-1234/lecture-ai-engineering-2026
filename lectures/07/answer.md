@@ -11,10 +11,13 @@
 
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行：Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `E3CKZJ6KBUOE9X`：
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401 
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
+REPORT RequestId: 1d054abb-35b4-4b5c-ae73-c2346a5ceef2    Duration: 2887.19 ms    Billed Duration: 3222 ms        Memory Size: 128 MB Max Memory Used: 90 MB  Init Duration: 334.45 ms
+71cdd4ac-f562-43a1-9118-5cda19c5c9ba    Duration: 2814.42 ms    Billed Duration: 3144 ms        Memory Size: 128 MB Max Memory Used: 90 MB  Init Duration: 328.77 ms
+
 
 ```text
 
@@ -26,9 +29,17 @@
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
+- どこまで進んだか：基礎 /
 - やったこと：
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
+日本の首都は？と聞いたところ、
+日本の首都は東京です。東京は、日本の政治、経済、文化の中心地であり、多くの政府機関や大使館が置かれています。東京は、世界有数の大都市であり、多様な文化や歴史的遺産を持つ魅力的な都市です。と回答されることを確認した。
+CloudWatch Logs で、質問を送信した時刻付近にチャット用 Lambda の実行ログが出ていることを確認した。
+- 利用想定：1日10回、月300回。実測した1回と同じ利用量で計算した。
+- Bedrock（Amazon Nova Lite、us-east-1）：1回あたり入力5、出力60トークン。月間で入力1,500、出力18,000トークン。100万トークンあたり入力0.06 USD、出力0.24 USDで計算し、月0.00441 USD。
+- Lambda（x86を想定）：課金対象時間3.144秒、設定メモリ128 MB。月117.9 GB秒と300リクエストで、月約0.00203 USD。
+- BedrockとLambdaの小計：月約0.00644 USD。無料枠・クレジットの適用前。API Gateway、CloudFront、S3、Cognito、CloudWatch Logsの費用は別途。
+
 - AI ツールを使った箇所と、自分で確かめた範囲：
 - 気づき・疑問：
 
