@@ -94,3 +94,5 @@ CloudWatch Logs で、質問を送信した時刻付近にチャット用 Lambda
 - 片付けの状況：済 / 後で行う（予定の時期：　　）
 - `terraform destroy` の最後の行：
 - state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：
+バケット simplechat-tfstate-***********-us-east-1 を削除しました。
+片付け完了。`terraform destroy` でアプリ用リソースを削除し、その後、Terraform の state 保存用 S3 バケットも削除した。
